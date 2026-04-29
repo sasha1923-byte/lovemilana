@@ -16,6 +16,42 @@
         <p class="small-text">нажми сюда</p>
         <a href="second.html" class="knopochka">помнишь с чего всё началось?</a>
     </div>    
+
+    <div class="counter">
+        <p class="counter-text">День <span id="dayCounter">301</span></p>
     </div>
+    </div>
+
+    <script>
+        function updateDayCounter() {
+            // Получаем текущее время в часовом поясе Владивостока (UTC+10)
+            const vladivostokTime = new Date().toLocaleString('en-US', { 
+                timeZone: 'Asia/Vladivostok' 
+            });
+            const today = new Date(vladivostokTime);
+            
+            // Дата начала отсчёта (300 дней назад от сегодняшнего дня)
+            // Если сегодня день 301, то день 1 был 300 дней назад
+            const startDate = new Date(today);
+            startDate.setDate(startDate.getDate() - 300);
+            startDate.setHours(0, 0, 0, 0);
+            
+            // Устанавливаем сегодняшний день на 00:00
+            today.setHours(0, 0, 0, 0);
+            
+            // Вычисляем количество дней
+            const diffTime = today - startDate;
+            const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24)) + 1;
+            
+            // Обновляем счётчик
+            document.getElementById('dayCounter').textContent = diffDays;
+        }
+        
+        // Обновляем счётчик при загрузке страницы
+        updateDayCounter();
+        
+        // Обновляем счётчик каждую секунду
+        setInterval(updateDayCounter, 1000);
+    </script>
 </body>
 </html>

@@ -98,6 +98,51 @@ body {
   }
 }
 
+.counter {
+  margin-top: 40px;
+  animation: fadeIn 0.5s ease-in;
+}
+
+.counter-text {
+  color: #fff;
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+#dayCounter {
+  color: #fff;
+  font-weight: 700;
+  display: inline-block;
+  min-width: 80px;
+  text-align: center;
+  background: rgba(123, 18, 18, 0.4);
+  padding: 0 10px;
+  border-radius: 8px;
+  animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
 .second-body {
   width: 100%;
   min-height: 100vh;
